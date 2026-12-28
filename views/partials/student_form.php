@@ -38,7 +38,7 @@ declare(strict_types=1);
             <?php if (isset($formErrors['roll'])): ?>
                 <p class="field-error" id="err-roll"><?= e($formErrors['roll']) ?></p>
             <?php elseif ($isEditing): ?>
-                <p class="field-hint">Roll numbers are fixed primary keys</p>
+                <p class="field-hint">Roll number cannot be changed</p>
             <?php endif; ?>
         </div>
 

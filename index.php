@@ -46,10 +46,8 @@ $students    = [];
 $stats       = ['total' => 0, 'avg_age' => 0.0, 'city_count' => 0, 'genders' => ['Male' => 0, 'Female' => 0, 'Other' => 0], 'top_cities' => []];
 $editStudent = null;
 $nextRoll    = 101;
-$dbEngine    = 'Offline';
 
 if ($pdo instanceof PDO) {
-    $dbEngine = get_db_engine_label($pdo);
     $students = find_students($pdo, $search, $searchField, $sortBy, $sortDir);
     $stats    = get_roster_stats($pdo);
     $nextRoll = get_next_suggested_roll($pdo);
@@ -83,13 +81,7 @@ require __DIR__ . '/views/layout/header.php';
     <section class="page-head">
         <div>
             <h1 class="page-title">Student registry</h1>
-            <p class="page-subtitle">Academic records indexed by roll number</p>
-        </div>
-        <div class="page-head-meta">
-            <span class="engine-status" title="Active storage engine">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span><?= e($dbEngine) ?> connected</span>
-            </span>
+            <p class="page-subtitle">Manage student details by roll number</p>
         </div>
     </section>
 

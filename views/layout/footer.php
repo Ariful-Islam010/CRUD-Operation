@@ -22,7 +22,7 @@ declare(strict_types=1);
     <footer class="app-footer">
         <div class="app-footer-inner">
             <span>Student Registry</span>
-            <span class="mono"><?= e((string) $stats['total']) ?> records stored</span>
+            <span class="mono"><?= e((string) $stats['total']) ?> students</span>
         </div>
     </footer>
 

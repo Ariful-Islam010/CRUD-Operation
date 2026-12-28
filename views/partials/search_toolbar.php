@@ -15,10 +15,9 @@ $fields = allowed_search_fields();
             name="search"
             class="input search-input"
             value="<?= e($search) ?>"
-            placeholder="Search records"
+            placeholder="Search students"
             autocomplete="off"
         >
-        <kbd class="keycap search-keycap" aria-hidden="true">/</kbd>
     </div>
 
     <div class="toolbar-controls">

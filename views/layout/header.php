@@ -29,10 +29,6 @@ declare(strict_types=1);
             </a>
 
             <div class="header-actions">
-                <div class="shortcut-hints" aria-hidden="true">
-                    <span><kbd class="keycap">/</kbd> Search</span>
-                    <span><kbd class="keycap">N</kbd> New record</span>
-                </div>
                 <a class="btn btn--primary btn--sm" href="#student-form-panel" id="headerAddBtn">
                     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
