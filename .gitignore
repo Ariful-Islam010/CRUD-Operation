@@ -1,0 +1,9 @@
+.env
+database/*.sqlite
+database/*.sqlite-*
+database/*.db
+database/*.db-*
+database/sessions/
+.DS_Store
+Thumbs.db
+deploy.zip
