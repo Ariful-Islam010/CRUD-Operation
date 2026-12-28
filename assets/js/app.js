@@ -5,11 +5,11 @@
     const rollInput = document.getElementById('field-roll');
     const nameInput = document.getElementById('field-name');
     const headerAddBtn = document.getElementById('headerAddBtn');
-    const errorSummary = document.getElementById('formErrorSummary');
+    const firstInvalid = document.querySelector('[aria-invalid="true"]');
 
-    // Move keyboard focus to error summary after failed server-side submit
-    if (errorSummary) {
-        errorSummary.focus();
+    // Move keyboard focus to the first invalid field after failed server-side submit
+    if (firstInvalid) {
+        firstInvalid.focus();
     }
 
     // Header "New student" focuses the first editable field in the form

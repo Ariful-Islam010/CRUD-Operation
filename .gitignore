@@ -7,3 +7,4 @@ database/sessions/
 .DS_Store
 Thumbs.db
 deploy.zip
+.agents/

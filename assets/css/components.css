@@ -43,29 +43,6 @@
     background: var(--positive);
 }
 
-/* Flash alerts */
-.alert {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    padding: var(--space-3) var(--space-4);
-    border-radius: var(--radius-md);
-    border: 1px solid transparent;
-    font-size: 14px;
-}
-
-.alert--success {
-    background: var(--positive-bg);
-    border-color: var(--positive-border);
-    color: var(--positive);
-}
-
-.alert--error {
-    background: var(--negative-bg);
-    border-color: var(--negative-border);
-    color: var(--negative);
-}
-
 /* Stat cards */
 .stat-card {
     background: var(--bg-surface);
@@ -631,35 +608,6 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
-}
-
-/* Focusable error summary */
-.error-summary {
-    margin: var(--space-4) var(--space-5) 0;
-    padding: var(--space-3) var(--space-4);
-    background: var(--negative-bg);
-    border: 1px solid var(--negative-border);
-    border-radius: var(--radius-md);
-}
-
-.error-summary-title {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--negative);
-    margin-bottom: var(--space-1);
-}
-
-.error-summary-list {
-    list-style: disc;
-    padding-left: var(--space-4);
-    font-size: 12px;
-    line-height: 18px;
-    color: var(--negative);
-}
-
-.error-summary-list a {
-    color: inherit;
-    text-underline-offset: 2px;
 }
 
 /* Delete confirmation dialog */

@@ -59,7 +59,6 @@ function handle_student_post(PDO $pdo, array $queryContext): array
     }
 
     if (!verify_csrf($_POST['csrf_token'] ?? null)) {
-        set_flash('error', 'Session expired. Reload the page and try again');
         header('Location: ' . build_query_url($queryContext), true, 303);
         exit;
     }
@@ -68,10 +67,8 @@ function handle_student_post(PDO $pdo, array $queryContext): array
 
     if ($action === 'delete') {
         $roll = filter_var($_POST['roll'] ?? null, FILTER_VALIDATE_INT);
-        if ($roll !== false && delete_student($pdo, (int) $roll)) {
-            set_flash('success', "Removed student #{$roll}");
-        } else {
-            set_flash('error', 'Could not find that student record');
+        if ($roll !== false) {
+            delete_student($pdo, (int) $roll);
         }
         header('Location: ' . build_query_url($queryContext), true, 303);
         exit;
@@ -100,10 +97,8 @@ function handle_student_post(PDO $pdo, array $queryContext): array
             if ($isUpdate) {
                 $roll = (int) $payload['roll'];
                 update_student($pdo, $roll, $payload);
-                set_flash('success', "Updated {$payload['name']} (#{$roll})");
             } else {
                 create_student($pdo, $payload);
-                set_flash('success', "Added {$payload['name']} (#{$payload['roll']})");
             }
         } catch (PDOException $e) {
             return [

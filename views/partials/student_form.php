@@ -16,23 +16,6 @@ declare(strict_types=1);
         <?php endif; ?>
     </div>
 
-    <?php if (!empty($formErrors)): ?>
-        <div class="error-summary" role="alert" tabindex="-1" id="formErrorSummary" aria-labelledby="errorSummaryTitle">
-            <h3 class="error-summary-title" id="errorSummaryTitle">Check the highlighted fields</h3>
-            <ul class="error-summary-list">
-                <?php foreach ($formErrors as $fieldKey => $errMsg): ?>
-                    <li>
-                        <?php if ($fieldKey !== 'general'): ?>
-                            <a href="#field-<?= e($fieldKey) ?>"><?= e($errMsg) ?></a>
-                        <?php else: ?>
-                            <span><?= e($errMsg) ?></span>
-                        <?php endif; ?>
-                    </li>
-                <?php endforeach; ?>
-            </ul>
-        </div>
-    <?php endif; ?>
-
     <form method="POST" action="<?= e(build_query_url($queryContext)) ?>" class="student-form" id="studentForm" novalidate>
         <input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>">
         <input type="hidden" name="action" value="<?= $isEditing ? 'update' : 'create' ?>">

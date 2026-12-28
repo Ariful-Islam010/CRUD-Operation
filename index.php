@@ -42,7 +42,6 @@ if ($pdo instanceof PDO) {
     $postState = handle_student_post($pdo, $queryContext);
 }
 
-$flash       = get_flash();
 $students    = [];
 $stats       = ['total' => 0, 'avg_age' => 0.0, 'city_count' => 0, 'genders' => ['Male' => 0, 'Female' => 0, 'Other' => 0], 'top_cities' => []];
 $editStudent = null;
@@ -81,30 +80,6 @@ $csrfToken      = csrf_token();
 require __DIR__ . '/views/layout/header.php';
 ?>
 <main class="app-main" id="main-content">
-    <?php if ($dbError !== null): ?>
-        <div class="alert alert--error" role="alert">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
-            </svg>
-            <span><?= e($dbError) ?></span>
-        </div>
-    <?php endif; ?>
-
-    <?php if ($flash !== null): ?>
-        <div class="alert alert--<?= $flash['type'] === 'error' ? 'error' : 'success' ?>" role="status" aria-live="polite">
-            <?php if ($flash['type'] === 'error'): ?>
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
-                </svg>
-            <?php else: ?>
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M20 6 9 17l-5-5"/>
-                </svg>
-            <?php endif; ?>
-            <span><?= e($flash['message']) ?></span>
-        </div>
-    <?php endif; ?>
-
     <section class="page-head">
         <div>
             <h1 class="page-title">Student registry</h1>

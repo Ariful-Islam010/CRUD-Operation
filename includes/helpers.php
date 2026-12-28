@@ -44,26 +44,6 @@ function verify_csrf(?string $token): bool
     return hash_equals((string) $_SESSION['csrf_token'], $token);
 }
 
-function set_flash(string $type, string $message): void
-{
-    ensure_session();
-    $_SESSION['flash'] = [
-        'type'    => $type,
-        'message' => $message,
-    ];
-}
-
-function get_flash(): ?array
-{
-    ensure_session();
-    if (!isset($_SESSION['flash'])) {
-        return null;
-    }
-    $flash = $_SESSION['flash'];
-    unset($_SESSION['flash']);
-    return is_array($flash) ? $flash : null;
-}
-
 function build_query_url(array $params = []): string
 {
     $filtered = array_filter($params, static fn($v) => $v !== null && $v !== '');
